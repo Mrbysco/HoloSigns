@@ -2,13 +2,16 @@ package com.mrbysco.holosigns.datagen.server;
 
 import com.mrbysco.holosigns.registry.SignReg;
 import com.mrbysco.holosigns.registry.SignRegistry;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -17,29 +20,29 @@ import org.jspecify.annotations.NonNull;
 import java.util.concurrent.CompletableFuture;
 
 public class SignRecipeProvider extends RecipeProvider {
-	public SignRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-		super(provider, recipeOutput);
+	public SignRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+		super(recipeOutput, advancementOutput);
 	}
 
 	@Override
 	protected void buildRecipes() {
 		generateSigns(output, Blocks.GLASS, SignRegistry.GLASS);
-		generateSigns(output, Blocks.WHITE_STAINED_GLASS, SignRegistry.WHITE_STAINED_GLASS);
-		generateSigns(output, Blocks.ORANGE_STAINED_GLASS, SignRegistry.ORANGE_STAINED_GLASS);
-		generateSigns(output, Blocks.MAGENTA_STAINED_GLASS, SignRegistry.MAGENTA_STAINED_GLASS);
-		generateSigns(output, Blocks.LIGHT_BLUE_STAINED_GLASS, SignRegistry.LIGHT_BLUE_STAINED_GLASS);
-		generateSigns(output, Blocks.YELLOW_STAINED_GLASS, SignRegistry.YELLOW_STAINED_GLASS);
-		generateSigns(output, Blocks.LIME_STAINED_GLASS, SignRegistry.LIME_STAINED_GLASS);
-		generateSigns(output, Blocks.PINK_STAINED_GLASS, SignRegistry.PINK_STAINED_GLASS);
-		generateSigns(output, Blocks.GRAY_STAINED_GLASS, SignRegistry.GRAY_STAINED_GLASS);
-		generateSigns(output, Blocks.LIGHT_GRAY_STAINED_GLASS, SignRegistry.LIGHT_GRAY_STAINED_GLASS);
-		generateSigns(output, Blocks.CYAN_STAINED_GLASS, SignRegistry.CYAN_STAINED_GLASS);
-		generateSigns(output, Blocks.PURPLE_STAINED_GLASS, SignRegistry.PURPLE_STAINED_GLASS);
-		generateSigns(output, Blocks.BLUE_STAINED_GLASS, SignRegistry.BLUE_STAINED_GLASS);
-		generateSigns(output, Blocks.BROWN_STAINED_GLASS, SignRegistry.BROWN_STAINED_GLASS);
-		generateSigns(output, Blocks.GREEN_STAINED_GLASS, SignRegistry.GREEN_STAINED_GLASS);
-		generateSigns(output, Blocks.RED_STAINED_GLASS, SignRegistry.RED_STAINED_GLASS);
-		generateSigns(output, Blocks.BLACK_STAINED_GLASS, SignRegistry.BLACK_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.white(), SignRegistry.WHITE_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.orange(), SignRegistry.ORANGE_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.magenta(), SignRegistry.MAGENTA_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.lightBlue(), SignRegistry.LIGHT_BLUE_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.yellow(), SignRegistry.YELLOW_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.lime(), SignRegistry.LIME_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.pink(), SignRegistry.PINK_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.gray(), SignRegistry.GRAY_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.lightGray(), SignRegistry.LIGHT_GRAY_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.cyan(), SignRegistry.CYAN_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.purple(), SignRegistry.PURPLE_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.blue(), SignRegistry.BLUE_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.brown(), SignRegistry.BROWN_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.green(), SignRegistry.GREEN_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.red(), SignRegistry.RED_STAINED_GLASS);
+		generateSigns(output, Blocks.STAINED_GLASS.black(), SignRegistry.BLACK_STAINED_GLASS);
 	}
 
 	private void generateSigns(RecipeOutput output, ItemLike material, SignReg sign) {
@@ -70,21 +73,5 @@ public class SignRecipeProvider extends RecipeProvider {
 				.define('X', Items.IRON_CHAIN)
 				.unlockedBy("has_material", has(material))
 				.save(output);
-	}
-
-	public static class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<Provider> completableFuture) {
-			super(output, completableFuture);
-		}
-
-		@Override
-		protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider provider, @NonNull RecipeOutput recipeOutput) {
-			return new SignRecipeProvider(provider, recipeOutput);
-		}
-
-		@Override
-		public @NonNull String getName() {
-			return "HoloSigns Recipes";
-		}
 	}
 }

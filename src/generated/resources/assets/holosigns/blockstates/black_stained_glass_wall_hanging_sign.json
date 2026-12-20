@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "holosigns:block/black_stained_glass_hanging_sign"
+    "facing=east": {
+      "model": "holosigns:block/black_stained_glass_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "holosigns:block/black_stained_glass_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "holosigns:block/black_stained_glass_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "holosigns:block/black_stained_glass_wall_hanging_sign",
+      "y": 90
     }
   }
 }

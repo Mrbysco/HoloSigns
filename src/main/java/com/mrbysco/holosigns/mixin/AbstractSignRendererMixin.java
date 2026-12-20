@@ -30,22 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractSignRenderer.class)
 public abstract class AbstractSignRendererMixin<S extends SignRenderState>  {
 
-	@Shadow
-	protected abstract void submitSign(PoseStack poseStack, int lightCoords, WoodType type, Model.Simple signModel, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress, SubmitNodeCollector submitNodeCollector);
-
-	@Shadow
-	protected abstract Model.Simple getSignModel(S s);
-
-	@Shadow
-	protected abstract void submitSignText(S state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, SignText signText);
-
-	@Shadow
-	protected abstract SpriteId getSignSprite(WoodType woodType);
-
-	@Shadow
-	@Final
-	private SpriteGetter sprites;
-
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/level/block/entity/SignBlockEntity;Lnet/minecraft/client/renderer/blockentity/state/SignRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
 			at = @At(value = "HEAD"))
 	public void holosigns$extractRenderState(SignBlockEntity signBlockEntity, SignRenderState renderState,
@@ -55,43 +39,43 @@ public abstract class AbstractSignRendererMixin<S extends SignRenderState>  {
 		}
 	}
 
-	@Inject(method = "submitSignWithText(Lnet/minecraft/client/renderer/blockentity/state/SignRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V",
-			at = @At(value = "HEAD"), cancellable = true)
-	private void submitSignWithText(
-			S state, PoseStack poseStack, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress, SubmitNodeCollector submitNodeCollector, CallbackInfo ci) {
-		if (state instanceof HoloSignStateData holoState && holoState.holosign$isInvisible()) {
-			poseStack.pushPose();
-			poseStack.mulPose(state.transformations.body());
-			poseStack.popPose();
-			if (state.frontText != null) {
-				poseStack.pushPose();
-				poseStack.mulPose(state.transformations.frontText());
-				this.submitSignText(state, poseStack, submitNodeCollector, state.frontText);
-				poseStack.popPose();
-			}
-
-			if (state.backText != null) {
-				poseStack.pushPose();
-				poseStack.mulPose(state.transformations.backText());
-				this.submitSignText(state, poseStack, submitNodeCollector, state.backText);
-				poseStack.popPose();
-			}
-			ci.cancel();
-		}
-	}
-
-	@Inject(method = "submitSign(Lcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/level/block/state/properties/WoodType;Lnet/minecraft/client/model/Model$Simple;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V",
-			at = @At("HEAD"),
-			cancellable = true)
-	public void holosigns$renderSign(PoseStack poseStack, int lightCoords, WoodType type, Model.Simple signModel,
-	                                 ModelFeatureRenderer.CrumblingOverlay crumblingOverlay,
-	                                 SubmitNodeCollector submitNodeCollector, CallbackInfo ci) {
-		if (type.name().startsWith(HoloSignsMod.MOD_ID) && type.name().endsWith("_stained_glass")) {
-			SpriteId sprite = this.getSignSprite(type);
-			RenderType rendertype = sprite.renderType(RenderTypes::entityTranslucent);
-			submitNodeCollector.submitModel(signModel, Unit.INSTANCE, poseStack, rendertype,
-					lightCoords, OverlayTexture.NO_OVERLAY, -1, sprites.get(sprite), 0, crumblingOverlay);
-			ci.cancel();
-		}
-	}
+//	@Inject(method = "submitSignWithText(Lnet/minecraft/client/renderer/blockentity/state/SignRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V",
+//			at = @At(value = "HEAD"), cancellable = true)
+//	private void submitSignWithText(
+//			S state, PoseStack poseStack, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress, SubmitNodeCollector submitNodeCollector, CallbackInfo ci) {
+//		if (state instanceof HoloSignStateData holoState && holoState.holosign$isInvisible()) {
+//			poseStack.pushPose();
+//			poseStack.mulPose(state.transformations.body());
+//			poseStack.popPose();
+//			if (state.frontText != null) {
+//				poseStack.pushPose();
+//				poseStack.mulPose(state.transformations.frontText());
+//				this.submitSignText(state, poseStack, submitNodeCollector, state.frontText);
+//				poseStack.popPose();
+//			}
+//
+//			if (state.backText != null) {
+//				poseStack.pushPose();
+//				poseStack.mulPose(state.transformations.backText());
+//				this.submitSignText(state, poseStack, submitNodeCollector, state.backText);
+//				poseStack.popPose();
+//			}
+//			ci.cancel();
+//		}
+//	}
+//
+//	@Inject(method = "submitSign(Lcom/mojang/blaze3d/vertex/PoseStack;ILnet/minecraft/world/level/block/state/properties/WoodType;Lnet/minecraft/client/model/Model$Simple;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V",
+//			at = @At("HEAD"),
+//			cancellable = true)
+//	public void holosigns$renderSign(PoseStack poseStack, int lightCoords, WoodType type, Model.Simple signModel,
+//	                                 ModelFeatureRenderer.CrumblingOverlay crumblingOverlay,
+//	                                 SubmitNodeCollector submitNodeCollector, CallbackInfo ci) {
+//		if (type.name().startsWith(HoloSignsMod.MOD_ID) && type.name().endsWith("_stained_glass")) {
+//			SpriteId sprite = this.getSignSprite(type);
+//			RenderType rendertype = sprite.renderType(RenderTypes::entityTranslucent);
+//			submitNodeCollector.submitModel(signModel, Unit.INSTANCE, poseStack, rendertype,
+//					lightCoords, OverlayTexture.NO_OVERLAY, -1, sprites.get(sprite), 0, crumblingOverlay);
+//			ci.cancel();
+//		}
+//	}
 }

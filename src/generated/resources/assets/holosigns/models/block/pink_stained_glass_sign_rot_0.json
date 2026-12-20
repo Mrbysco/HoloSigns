@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "holosigns:block/pink_stained_glass_sign",
+    "particle": "minecraft:block/pink_stained_glass"
+  }
+}

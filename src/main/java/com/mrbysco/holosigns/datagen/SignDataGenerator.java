@@ -6,30 +6,29 @@ import com.mrbysco.holosigns.datagen.server.SignBlockTagProvider;
 import com.mrbysco.holosigns.datagen.server.SignItemTagProvider;
 import com.mrbysco.holosigns.datagen.server.SignLootProvider;
 import com.mrbysco.holosigns.datagen.server.SignRecipeProvider;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @EventBusSubscriber
 public class SignDataGenerator {
 	@SubscribeEvent
+	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+		event.recipe(SignRecipeProvider::new);
+		event.lootTable(
+				new LootTableProvider.SubProviderEntry(SignLootProvider.StatueBlocks::new, LootContextParamSets.BLOCK)
+		);
+	}
+
+	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-		CompletableFuture<Provider> lookupProvider = event.getLookupProvider();
+		event.createProvider(SignBlockTagProvider::new);
+		event.createProvider(SignItemTagProvider::new);
 
-		generator.addProvider(true, new SignRecipeProvider.Runner(packOutput, lookupProvider));
-		generator.addProvider(true, new SignBlockTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new SignItemTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new SignLootProvider(packOutput, lookupProvider));
-
-		generator.addProvider(true, new SignLanguageProvider(packOutput));
-		generator.addProvider(true, new SignModelProvider(packOutput));
-
+		event.createProvider(SignLanguageProvider::new);
+		event.createProvider(SignModelProvider::new);
 	}
 }

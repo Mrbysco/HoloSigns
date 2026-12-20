@@ -17,6 +17,6 @@ public class SignItemTagProvider extends ItemTagsProvider {
 
 	@Override
 	public void addTags(HolderLookup.@NonNull Provider lookupProvider) {
-		this.tag(HoloSignsMod.MEDIUM).add(Items.PHANTOM_MEMBRANE);
+		this.tag(HoloSignsMod.MEDIUM).add(Items.PHANTOM_MEMBRANE.builtInRegistryHolder().key());
 	}
 }

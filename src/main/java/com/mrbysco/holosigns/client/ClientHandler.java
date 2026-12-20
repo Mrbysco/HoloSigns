@@ -14,7 +14,7 @@ public class ClientHandler {
 	public static void onClientSetup(final FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			for (SignReg sign : SignRegistry.SIGNS) {
-				Sheets.addWoodType(sign.getWoodType());
+//				Sheets.addWoodType(sign.getWoodType());
 //				ItemBlockRenderTypes.setRenderLayer(sign.getSign().get(), ChunkSectionLayer.TRANSLUCENT);
 //				ItemBlockRenderTypes.setRenderLayer(sign.getWallSign().get(), ChunkSectionLayer.TRANSLUCENT);
 //				ItemBlockRenderTypes.setRenderLayer(sign.getHangingSign().get(), ChunkSectionLayer.TRANSLUCENT);

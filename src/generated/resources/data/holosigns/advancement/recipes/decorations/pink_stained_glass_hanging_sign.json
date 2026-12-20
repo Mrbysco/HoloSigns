@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "holosigns:pink_stained_glass_hanging_sign"
+        "recipes": "holosigns:pink_stained_glass_hanging_sign"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

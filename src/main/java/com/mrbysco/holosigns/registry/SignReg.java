@@ -1,11 +1,16 @@
 package com.mrbysco.holosigns.registry;
 
 import com.mrbysco.holosigns.HoloSignsMod;
+import net.minecraft.core.Direction;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StandingSignBlock;
@@ -20,6 +25,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 public class SignReg {
 	protected final String NAME;
+	protected final DyeColor COLOR;
 	protected final BlockSetType SET_TYPE;
 	protected final WoodType TYPE;
 	protected final DeferredBlock<StandingSignBlock> SIGN;
@@ -61,9 +67,26 @@ public class SignReg {
 		return HANGING_SIGN_ITEM;
 	}
 
-	public SignReg(String name, MapColor color, SoundType soundType) {
+	public BlockFamily getBlockFamily() {
+		return new BlockFamily.Builder(getFamilyBlock())
+				.sign(SIGN.get(), WALL_SIGN.get())
+				.hangingSign(HANGING_SIGN.get(), WALL_HANGING_SIGN.get())
+				.recipeGroupPrefix("stained_glass")
+				.getFamily();
+	}
+
+	public Block getFamilyBlock() {
+		return COLOR == null ? Blocks.GLASS : Blocks.STAINED_GLASS.pick(COLOR);
+	}
+
+	public SignReg(String name, DyeColor color, SoundType soundType) {
 		this.NAME = name;
-		this.SET_TYPE = BlockSetType.register(new BlockSetType(HoloSignsMod.prefix("name").toString(),
+		this.COLOR = color;
+		MapColor mapColor = color == null
+				? MapColor.NONE
+				: color.getMapColor();
+
+		this.SET_TYPE = BlockSetType.register(new BlockSetType(HoloSignsMod.prefix(name).toString(),
 				true,
 				true,
 				true,
@@ -79,14 +102,14 @@ public class SignReg {
 				SoundEvents.WOODEN_BUTTON_CLICK_ON));
 		this.TYPE = WoodType.register(new WoodType(HoloSignsMod.prefix(name).toString(), this.SET_TYPE));
 		this.SIGN = SignRegistry.BLOCKS.registerBlock(name + "_sign", (properties) -> new StandingSignBlock(this.TYPE, properties
-				.mapColor(color)
+				.mapColor(mapColor)
 				.forceSolidOn()
 				.noCollision()
 				.strength(1.0F)
 				.ignitedByLava()
 		));
 		this.WALL_SIGN = SignRegistry.BLOCKS.registerBlock(name + "_wall_sign", (properties) -> new WallSignBlock(this.TYPE, properties
-				.mapColor(color)
+				.mapColor(mapColor)
 				.forceSolidOn()
 				.noCollision()
 				.strength(1.0F)
@@ -94,7 +117,7 @@ public class SignReg {
 				.ignitedByLava()
 		));
 		this.HANGING_SIGN = SignRegistry.BLOCKS.registerBlock(name + "_hanging_sign", (properties) -> new CeilingHangingSignBlock(this.TYPE, properties
-				.mapColor(color)
+				.mapColor(mapColor)
 				.forceSolidOn()
 				.instrument(NoteBlockInstrument.BASS)
 				.noCollision()
@@ -102,7 +125,7 @@ public class SignReg {
 				.ignitedByLava()
 		));
 		this.WALL_HANGING_SIGN = SignRegistry.BLOCKS.registerBlock(name + "_wall_hanging_sign", (properties) -> new WallHangingSignBlock(this.TYPE, properties
-				.mapColor(color)
+				.mapColor(mapColor)
 				.forceSolidOn()
 				.instrument(NoteBlockInstrument.BASS)
 				.noCollision()
@@ -110,7 +133,7 @@ public class SignReg {
 				.ignitedByLava()
 				.overrideLootTable(HANGING_SIGN.get().getLootTable())
 		));
-		this.SIGN_ITEM = SignRegistry.ITEMS.registerItem(name + "_sign", (properties) -> new SignItem(SIGN.get(), WALL_SIGN.get(), properties), () -> new Item.Properties().stacksTo(16));
+		this.SIGN_ITEM = SignRegistry.ITEMS.registerItem(name + "_sign", (properties) -> new StandingAndWallBlockItem(SIGN.get(), WALL_SIGN.get(), Direction.DOWN, properties), () -> new Item.Properties().stacksTo(16));
 		this.HANGING_SIGN_ITEM = SignRegistry.ITEMS.registerItem(name + "_hanging_sign", (properties) -> new HangingSignItem(HANGING_SIGN.get(), WALL_HANGING_SIGN.get(), properties), () -> new Item.Properties().stacksTo(16));
 	}
 }

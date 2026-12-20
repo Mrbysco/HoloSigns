@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_1",
+  "textures": {
+    "all": "holosigns:block/light_blue_stained_glass_sign",
+    "particle": "minecraft:block/light_blue_stained_glass"
+  }
+}

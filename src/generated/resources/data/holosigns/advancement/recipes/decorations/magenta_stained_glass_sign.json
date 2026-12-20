@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "holosigns:magenta_stained_glass_sign"
+        "recipes": "holosigns:magenta_stained_glass_sign"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
